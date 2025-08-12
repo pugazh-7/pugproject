@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Travel Connect - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --secondary: #6c757d;
+            --success: #198754;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --accent: #fd7e14;
+            --admin-primary: #343a40;
+            --admin-secondary: #495057;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        /* Navigation Styles */
+        .navbar {
+            background: linear-gradient(to right, var(--primary), #0b5ed7);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        /* Dashboard Containers */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 56px);
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(to bottom, var(--admin-primary), var(--admin-secondary));
+            color: white;
+            padding-top: 20px;
+            transition: all 0.3s;
+            box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-header {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .sidebar-menu li {
+            padding: 0;
+        }
+        
+        .sidebar-menu a {
+            display: block;
+            padding: 12px 20px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-left: 3px solid var(--accent);
+        }
+        
+        .sidebar-menu a i {
+            width: 25px;
+            text-align: center;
+            margin-right: 10px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            background-color: #f5f7fa;
+            overflow-y: auto;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .welcome-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .welcome-text p {
+            color: var(--secondary);
+        }
+        
+        /* Stats Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 24px;
+        }
+        
+        .stat-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+        
+        .stat-content p {
+            margin: 0;
+            color: var(--secondary);
+        }
+        
+        /* Charts */
+        .charts-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .chart-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .chart-container {
+            height: 300px;
+            position: relative;
+        }
+        
+        /* Recent Activity */
+        .activity-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        
+        .activity-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .activity-item {
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            background: rgba(13, 110, 253, 0.1);
+            color: var(--primary);
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-content h5 {
+            margin-bottom: 5px;
+        }
+        
+        .activity-content p {
+            margin: 0;
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+        
+        .activity-time {
+            color: var(--secondary);
+            font-size: 0.8rem;
+        }
+        
+        /* User Dashboard Specific */
+        .trip-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .trip-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .trip-img {
+            height: 160px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .trip-body {
+            padding: 15px;
+        }
+        
+        .trip-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 0.8rem;
+            padding: 5px 10px;
+        }
+        
+        .trip-footer {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        /* Admin Dashboard Specific */
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+        
+        .table thead th {
+            background: rgba(13, 110, 253, 0.05);
+            border-top: none;
+        }
+        
+        /* Login Page */
+        .login-container {
+            display: flex;
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1503220317375-aaad61436b1b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80') 
+                        center center/cover;
+        }
+        
+        .login-form-container {
+            max-width: 450px;
+            width: 100%;
+            margin: auto;
+            padding: 20px;
+        }
+        
+        .login-form-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .login-logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-logo i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .admin-login .login-form-box {
+            background: rgba(52, 58, 64, 0.95);
+            color: white;
+        }
+        
+        .admin-login .login-logo i {
+            color: white;
+        }
+        
+        .admin-login .form-control {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+        }
+        
+        .admin-login .form-control:focus {
+            background: rgba(255,255,255,0.15);
+            box-shadow: none;
+            color: white;
+        }
+        
+        .admin-login .form-control::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+        
+        .toggle-dashboard {
+            position: absolute;
+            top: 70px;
+            right: 20px;
+            z-index: 100;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 70px;
+            }
+            
+            .sidebar .menu-text {
+                display: none;
+            }
+            
+            .sidebar-header h3 {
+                display: none;
+            }
+            
+            .sidebar-header {
+                text-align: center;
+            }
+            
+            .sidebar-menu a {
+                padding: 15px;
+                text-align: center;
+            }
+            
+            .sidebar-menu a i {
+                margin: 0;
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="fas fa-users me-2"></i>
+                Group Travel Connect
+            </a>
+            <div>
+                <ul class="navbar-nav ms-auto flex-row">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#user-dashboard">User Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#admin-dashboard">Admin Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#admin-login">Admin Login</a>
+                    </li>
+                    <li class="nav-item ms-3">
+                        <a class="btn btn-outline-light" href="#"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Login Page -->
+    <section id="admin-login" class="login-container admin-login">
+        <div class="login-form-container">
+            <div class="login-form-box">
+                <div class="login-logo">
+                    <i class="fas fa-users"></i>
+                    <h3>Admin Login</h3>
+                </div>
+                <form>
+                    <div class="mb-4">
+                        <label for="adminEmail" class="form-label">Email address</label>
+                        <input type="email" class="form-control" id="adminEmail" placeholder="admin@example.com" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="adminPassword" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="adminPassword" placeholder="Enter Password" required>
+                    </div>
+                    <div class="mb-4 form-check">
+                        <input type="checkbox" class="form-check-input" id="adminRemember">
+                        <label class="form-check-label" for="adminRemember">Remember me</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2">Login</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Dashboard -->
+    <section id="user-dashboard" class="d-none">
+        <div class="dashboard-container">
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h3><i class="fas fa-user me-2"></i> User Dashboard</h3>
+                </div>
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active"><i class="fas fa-home"></i> <span class="menu-text">Dashboard</span></a></li>
+                    <li><a href="#"><i class="fas fa-suitcase"></i> <span class="menu-text">My Trips</span></a></li>
+                    <li><a href="#"><i class="fas fa-calendar-alt"></i> <span class="menu-text">Upcoming</span></a></li>
+                    <li><a href="#"><i class="fas fa-history"></i> <span class="menu-text">Past Trips</span></a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> <span class="menu-text">Travel Groups</span></a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> <span class="menu-text">Settings</span></a></li>
+                </ul>
+            </div>
+            
+            <div class="main-content">
+                <div class="dashboard-header">
+                    <div class="welcome-text">
+                        <h1>Welcome back, Priya!</h1>
+                        <p>Here's what's happening with your travel plans</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary"><i class="fas fa-plus me-2"></i> New Trip</button>
+                    </div>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+                            <i class="fas fa-suitcase"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>4</h3>
+                            <p>Upcoming Trips</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-success bg-opacity-10 text-success">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>12</h3>
+                            <p>Completed Trips</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-info bg-opacity-10 text-info">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>28</h3>
+                            <p>Travel Buddies</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-warning bg-opacity-10 text-warning">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>4.8</h3>
+                            <p>Average Rating</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 class="mb-4">Upcoming Trips</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="trip-card">
+                            <div class="position-relative">
+                                <img src="https://images.unsplash.com/photo-1590523278191-995cbcda646b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="trip-img" alt="Goa">
+                                <span class="badge bg-primary trip-badge">Confirmed</span>
+                            </div>
+                            <div class="trip-body">
+                                <h5>Goa Beach Adventure</h5>
+                                <p class="text-muted"><i class="fas fa-calendar me-2"></i>Dec 15-18, 2023</p>
+                                <p class="text-muted"><i class="fas fa-users me-2"></i>Group: 4 travelers</p>
+                            </div>
+                            <div class="trip-footer">
+                                <span class="price">₹8,500</span>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="trip-card">
+                            <div class="position-relative">
+                                <img src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="trip-img" alt="Manali">
+                                <span class="badge bg-primary trip-badge">Confirmed</span>
+                            </div>
+                            <div class="trip-body">
+                                <h5>Manali Mountain Trek</h5>
+                                <p class="text-muted"><i class="fas fa-calendar me-2"></i>Jan 5-9, 2024</p>
+                                <p class="text-muted"><i class="fas fa-users me-2"></i>Group: 6 travelers</p>
+                            </div>
+                            <div class="trip-footer">
+                                <span class="price">₹12,500</span>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 class="mb-4 mt-5">Recent Activity</h3>
+                <div class="activity-card">
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h5>Payment Confirmed</h5>
+                                <p>Your payment for Goa Beach Adventure was successful</p>
+                            </div>
+                            <div class="activity-time">2 hours ago</div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h5>New Group Member</h5>
+                                <p>Raj joined your Manali Mountain Trek group</p>
+                            </div>
+                            <div class="activity-time">1 day ago</div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h5>New Review</h5>
+                                <p>You received a 5-star review from your Kerala trip</p>
+                            </div>
+                            <div class="activity-time">2 days ago</div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-map-marked-alt"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h5>Itinerary Updated</h5>
+                                <p>Goa trip itinerary has been updated</p>
+                            </div>
+                            <div class="activity-time">3 days ago</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="admin-dashboard" class="d-none">
+        <div class="dashboard-container">
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h3><i class="fas fa-user-shield me-2"></i> Admin Panel</h3>
+                </div>
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active"><i class="fas fa-tachometer-alt"></i> <span class="menu-text">Dashboard</span></a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> <span class="menu-text">Users</span></a></li>
+                    <li><a href="#"><i class="fas fa-suitcase"></i> <span class="menu-text">Trips</span></a></li>
+                    <li><a href="#"><i class="fas fa-map-marked-alt"></i> <span class="menu-text">Destinations</span></a></li>
+                    <li><a href="#"><i class="fas fa-chart-line"></i> <span class="menu-text">Analytics</span></a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> <span class="menu-text">Settings</span></a></li>
+                    <li><a href="#"><i class="fas fa-file-invoice"></i> <span class="menu-text">Bookings</span></a></li>
+                    <li><a href="#"><i class="fas fa-comments"></i> <span class="menu-text">Reviews</span></a></li>
+                </ul>
+            </div>
+            
+            <div class="main-content">
+                <div class="dashboard-header">
+                    <div class="welcome-text">
+                        <h1>Admin Dashboard</h1>
+                        <p>Manage your travel platform efficiently</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-dark"><i class="fas fa-sync-alt me-2"></i> Refresh Data</button>
+                    </div>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>2,458</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-success bg-opacity-10 text-success">
+                            <i class="fas fa-suitcase-rolling"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>184</h3>
+                            <p>Active Trips</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-info bg-opacity-10 text-info">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>₹1,245,800</h3>
+                            <p>Revenue (Monthly)</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-warning bg-opacity-10 text-warning">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>4.7</h3>
+                            <p>Avg. Rating</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h4>Monthly Bookings</h4>
+                            <div class="dropdown">
+                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                    2023
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">2023</a></li>
+                                    <li><a class="dropdown-item" href="#">2022</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="bookingsChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h4>User Distribution</h4>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="usersChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4>Recent Bookings</h4>
+                        <a href="#" class="btn btn-sm btn-outline-primary">View All</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Trip</th>
+                                    <th>User</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#BK-202</td>
+                                    <td>Goa Adventure</td>
+                                    <td>Raj Sharma</td>
+                                    <td>Nov 28, 2023</td>
+                                    <td>₹8,500</td>
+                                    <td><span class="badge bg-success">Confirmed</span></td>
+                                    <td><a href="#" class="btn btn-sm btn-outline-primary">View</a></td>
+                                </tr>
+                                <tr>
+                                    <td>#BK-198</td>
+                                    <td>Manali Trek</td>
+                                    <td>Priya Patel</td>
+                                    <td>Nov 27, 2023</td>
+                                    <td>₹12,500</td>
+                                    <td><span class="badge bg-success">Confirmed</span></td>
+                                    <td><a href="#" class="btn btn-sm btn-outline-primary">View</a></td>
+                                </tr>
+                                <tr>
+                                    <td>#BK-194</td>
+                                    <td>Kerala Backwaters</td>
+                                    <td>Vikram Singh</td>
+                                    <td>Nov 25, 2023</td>
+                                    <td>₹9,800</td>
+                                    <td><span class="badge bg-warning">Pending</span></td>
+                                    <td><a href="#" class="btn btn-sm btn-outline-primary">View</a></td>
+                                </tr>
+                                <tr>
+                                    <td>#BK-187</td>
+                                    <td>Rajasthan Heritage</td>
+                                    <td>Ananya Das</td>
+                                    <td>Nov 24, 2023</td>
+                                    <td>₹11,200</td>
+                                    <td><span class="badge bg-success">Confirmed</span></td>
+                                    <td><a href="#" class="btn btn-sm btn-outline-primary">View</a></td>
+                                </tr>
+                                <tr>
+                                    <td>#BK-182</td>
+                                    <td>Andaman Islands</td>
+                                    <td>Sanjay Kumar</td>
+                                    <td>Nov 22, 2023</td>
+                                    <td>₹18,500</td>
+                                    <td><span class="badge bg-danger">Cancelled</span></td>
+                                    <td><a href="#" class="btn btn-sm btn-outline-primary">View</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <button class="btn btn-primary toggle-dashboard d-none" id="toggleBtn">
+        <i class="fas fa-exchange-alt me-2"></i> Switch Dashboard
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Dashboard navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation links
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = {
+                'admin-login': document.querySelector('#admin-login'),
+                'user-dashboard': document.querySelector('#user-dashboard'),
+                'admin-dashboard': document.querySelector('#admin-dashboard')
+            };
+            
+            // Toggle button
+            const toggleBtn = document.getElementById('toggleBtn');
+            
+            // Show section based on URL hash
+            function showSection(sectionId) {
+                // Hide all sections
+                Object.values(sections).forEach(section => {
+                    section.classList.add('d-none');
+                });
+                
+                // Show selected section
+                if (sections[sectionId]) {
+                    sections[sectionId].classList.remove('d-none');
+                    
+                    // Show toggle button for dashboards
+                    if (sectionId === 'user-dashboard' || sectionId === 'admin-dashboard') {
+                        toggleBtn.classList.remove('d-none');
+                    } else {
+                        toggleBtn.classList.add('d-none');
+                    }
+                }
+            }
+            
+            // Handle navigation clicks
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = this.getAttribute('href').substring(1);
+                    showSection(target);
+                });
+            });
+            
+            // Handle toggle button
+            toggleBtn.addEventListener('click', function() {
+                if (sections['user-dashboard'].classList.contains('d-none')) {
+                    showSection('user-dashboard');
+                } else {
+                    showSection('admin-dashboard');
+                }
+            });
+            
+            // Initialize charts
+            const bookingsCtx = document.getElementById('bookingsChart').getContext('2d');
+            const bookingsChart = new Chart(bookingsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'Number of Bookings',
+                        data: [85, 92, 105, 98, 120, 145, 160, 155, 140, 130, 125, 180],
+                        backgroundColor: 'rgba(13, 110, 253, 0.5)',
+                        borderColor: 'rgba(13, 110, 253, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+            
+            const usersCtx = document.getElementById('usersChart').getContext('2d');
+            const usersChart = new Chart(usersCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Solo Travelers', 'Group Travelers', 'Adventure Seekers', 'Leisure Travelers'],
+                    datasets: [{
+                        data: [35, 25, 20, 20],
+                        backgroundColor: [
+                            'rgba(13, 110, 253, 0.7)',
+                            'rgba(25, 135, 84, 0.7)',
+                            'rgba(253, 126, 20, 0.7)',
+                            'rgba(108, 117, 125, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(13, 110, 253, 1)',
+                            'rgba(25, 135, 84, 1)',
+                            'rgba(253, 126, 20, 1)',
+                            'rgba(108, 117, 125, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                        }
+                    }
+                }
+            });
+            
+            // Show admin login by default
+            showSection('admin-login');
+        });
+    </script>
+</body>
+</html>

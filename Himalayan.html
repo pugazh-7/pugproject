@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trip Details - Group Travel Connect</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0d6efd;
+      --secondary: #6c757d;
+      --success: #198754;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --accent: #fd7e14;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+      padding-top: 70px;
+    }
+    
+    .navbar {
+      background: linear-gradient(to right, var(--primary), #0b5ed7);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .trip-header {
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1590523278191-995cbcda646b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80') center center/cover;
+      padding: 100px 0;
+      color: white;
+      margin-bottom: 40px;
+    }
+    
+    .trip-details {
+      margin-bottom: 40px;
+    }
+    
+    .trip-info-card {
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      padding: 25px;
+      margin-bottom: 30px;
+    }
+    
+    .trip-highlights {
+      margin-bottom: 40px;
+    }
+    
+    .highlight-card {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      padding: 20px;
+      height: 100%;
+      transition: all 0.3s;
+    }
+    
+    .highlight-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .highlight-icon {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+    
+    .btn-join {
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    
+    .footer {
+      background-color: var(--dark);
+      color: white;
+      padding: 40px 0 20px;
+    }
+    
+    .footer a {
+      color: #adb5bd;
+      text-decoration: none;
+    }
+    
+    .footer a:hover {
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="home.html">
+        <i class="fas fa-users me-2"></i>
+        Group Travel Connect
+      </a>
+      <div>
+        <a href="jointravel.html" class="btn btn-outline-light">
+          <i class="fas fa-arrow-left me-2"></i>Back to Trips
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="trip-header">
+    <div class="container text-center">
+      <h1 class="display-4 fw-bold">Himalayan Trekking</h1>
+      <p class="lead">3 Days of Sun, Sand, and Adventure</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="row trip-details">
+      <div class="col-md-7">
+        <div class="trip-info-card bg-white">
+          <h3 class="mb-4">Trip Overview</h3>
+          <p>Enjoy a 3-day trip exploring the sunny beaches of Goa, exciting nightlife, and local cuisine. Perfect for solo travelers looking for a fun group experience. This adventure includes beach hopping, water sports, cultural exploration, and unforgettable sunset experiences.</p>
+          
+          <h4 class="mt-4 mb-3">Itinerary</h4>
+          <div class="mb-4">
+            <h5>Day 1: Uttarakhand  (India)</h5>
+           <h6><u>Har Ki Dun:</u></h6><li>A beautiful trek through the hanging valley, known for its stunning views and diverse flora and fauna. </li>
+<li>Valley of Flowers: Famous for its vibrant alpine meadows and unique floral diversity.</li> 
+<li>Kedarkantha: A popular winter trek with snowy trails and breathtaking views.</li>
+          </div>
+          <div class="mb-4">
+            <h5>Day 2: Sikkim (India)</h5>
+            <h6><u>Goechala:</u></h6>
+<li>A challenging trek with stunning views of Kanchenjunga, the third highest peak in the world.</li>
+<h6><u>Sandakphu:</u></h6>
+<li>Offers views of Everest, Lhotse, Makalu, and Kanchenjunga, the four highest peaks in the world.</li>
+          </div>
+          <!-- <div>
+            <h5>Day 3:Nepa</h5>
+            <h6><u>Everest Base Camp:</u></h6><li> A classic trek to the base of the world's highest mountain.</li>
+<h6><u>Annapurna Base Camp:</u></h6> A trek through diverse landscapes, leading to the heart of the Annapurna Sanctuary.
+Manaslu Circuit: A challenging trek around the eighth highest mountain in the world.
+          </div> -->
+        </div>
+      </div>
+      
+      <div class="col-md-5">
+        <div class="trip-info-card bg-white">
+          <h3 class="mb-4">Trip Details</h3>
+          <div class="d-flex justify-content-between mb-3">
+            <div>
+              <i class="fas fa-calendar me-2"></i>
+              <strong>Days:</strong>
+            </div>
+            <div>2</div>
+          </div>
+          <div class="d-flex justify-content-between mb-3">
+            <div>
+              <i class="fas fa-rupee-sign me-2"></i>
+              <strong>Budget:</strong>
+            </div>
+            <div>₹18,000 per person</div>
+          </div>
+          <div class="d-flex justify-content-between mb-3">
+            <div>
+              <i class="fas fa-users me-2"></i>
+              <strong>Group Size:</strong>
+            </div>
+            <div>5-travelers</div>
+          </div>
+          <div class="d-flex justify-content-between mb-4">
+            <div>
+              <i class="fas fa-map-marker-alt me-2"></i>
+              <strong>Location:</strong>
+            </div>
+            <div>Himalayan , India</div>
+          </div>
+          
+          <div class="text-center">
+            <a href="join.html" class="btn btn-success btn-join w-100">Join This Trip</a>
+            <p class="mt-3">4 spots left!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <h3 class="mb-4">Trip Highlights</h3>
+    <div class="row trip-highlights">
+      <div class="col-md-3 mb-4">
+        <div class="highlight-card">
+          <div class="highlight-icon">
+            <i class="fas fa-umbrella-beach"></i>
+          </div>
+          <h5>Beach Hopping</h5>
+          <p>Visit 5+ famous beaches including Baga, Calangute, and Anjuna.</p>
+        </div>
+      </div>
+      <div class="col-md-3 mb-4">
+        <div class="highlight-card">
+          <div class="highlight-icon">
+            <i class="fas fa-swimmer"></i>
+          </div>
+          <h5>Water Sports</h5>
+          <p>Enjoy jet skiing, parasailing, and banana boat rides.</p>
+        </div>
+      </div>
+      <div class="col-md-3 mb-4">
+        <div class="highlight-card">
+          <div class="highlight-icon">
+            <i class="fas fa-utensils"></i>
+          </div>
+          <h5>Local Cuisine</h5>
+          <p>Taste authentic Goan seafood and traditional dishes.</p>
+        </div>
+      </div>
+      <div class="col-md-3 mb-4">
+        <div class="highlight-card">
+          <div class="highlight-icon">
+            <i class="fas fa-landmark"></i>
+          </div>
+          <h5>Cultural Sites</h5>
+          <p>Explore UNESCO heritage churches and Portuguese architecture.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="text-center">
+        <p class="mb-0">&copy; 2025 Group Travel Connect. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

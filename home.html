@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Group Travel Connect — All in One</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    body {
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      padding-top: 56px;
+    }
+    
+    .hero {
+      padding: 60px 0 40px;
+      background: linear-gradient rgba(0, 0, 0, 0.7), url('https://images.unsplash.com/photo-1501555088652-021faa106b9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+      color: white;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .card {
+      border: none;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      margin-bottom: 25px;
+      height: 100%;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .card-img-top {
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .card:hover .card-img-top {
+      transform: scale(1.05);
+    }
+    
+    .card-body {
+      padding: 25px;
+    }
+    
+    .btn-bike {
+      background: linear-gradient(to right, #343a40, #212529);
+      border: none;
+      padding: 10px 25px;
+      font-weight: 600;
+    }
+    
+    .btn-cycle {
+      background: linear-gradient(to right, #6c757d, #495057);
+      border: none;
+      padding: 10px 25px;
+      font-weight: 600;
+    }
+    
+    .section-title {
+      position: relative;
+      padding-bottom: 15px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: #343a40;
+      border-radius: 2px;
+    }
+    .hero-section {
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+              url('https://images.unsplash.com/photo-1503220317375-aaad61436b1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') 
+              center center/cover;
+  padding: 100px 0;
+  color: white;
+  text-align: center;
+  margin-bottom: 30px;
+  margin-top: 15px; /* Push down to avoid navbar overlap */
+}
+
+    
+    .feature-box {
+      text-align: center;
+      padding: 25px 15px;
+      border-radius: 10px;
+      background: white;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      height: 100%;
+      transition: all 0.3s ease;
+    }
+    
+    .feature-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .feature-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 28px;
+      color: white;
+      background: linear-gradient(to right, #343a40, #6c757d);
+    }
+    
+    .stat-box {
+      background: rgba(52, 58, 64, 0.05);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      margin: 15px 0;
+    }
+    
+    .stat-number {
+      font-size: 32px;
+      font-weight: 700;
+      color: #343a40;
+      margin-bottom: 5px;
+    }
+    
+    .footer {
+      background: #343a40;
+      color: white;
+      padding: 40px 0 20px;
+      margin-top: 60px;
+    }
+    
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      transition: all 0.3s ease;
+      margin: 0 5px 10px;
+    }
+    
+    .social-icon:hover {
+      background: #6c757d;
+      transform: translateY(-5px);
+    }
+    
+    .travel-highlights {
+      padding: 40px 0;
+      background: white;
+    }
+    
+    .logo {
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    
+    .logo i {
+      color: #343a40;
+    }
+    
+    .hero-content {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .btn:hover {
+      opacity: 0.9;
+    }
+  
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark  bg-primary  fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="home.html">
+        <i class="fas fa-users me-2"></i>
+        Group Travel Connect
+      </a>
+      <div>
+        <ul class="navbar-nav ms-auto flex-row">
+          <li class="nav-item">
+            <a class="nav-link active" href="home.html">Home</a>
+          </li>
+           <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li> 
+          <!-- <li class="nav-item">
+            <a class="nav-link" href="jointravel.html">Join Travel</a>
+          </li> -->
+          <li class="nav-item ms-3">
+            <a class="btn btn-outline-light" href="index.html">Logout</a>
+          </li>
+         </ul>
+      </div>
+    </div>
+  </nav>
+<!-- Hero Section -->
+ <div class="hero-section">
+    <div class="container">
+      <h1 class="display-4 fw-bold ">Find Your Next Adventure</h1>
+      <p class="lead">Connect with fellow travelers and explore the world together</p>
+    </div>
+  </div>
+
+<!-- Travel Type Section -->
+<div class="container">
+  <h2 class="section-title">Choose Your Travel Style</h2>
+  
+  <div class="row justify-content-center g-4">
+    <div class="col-md-6 col-lg-5">
+      <div class="card">
+        <img src="image/bike3.webp" class="card-img-top" alt="Bike Travel">
+        <div class="card-body text-center">
+          <h3 class="card-title">Bike Travel</h3>
+          <p class="text-muted mb-4">Long rides, highway trips, and group bike tours with experienced guides.</p>
+          
+          <div class="row mb-4">
+            <div class="col-4">
+              <div class="stat-box">
+                <div class="stat-number">15+</div>
+                <div>Routes</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="stat-box">
+                <div class="stat-number">500+</div>
+                <div>Riders</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="stat-box">
+                <div class="stat-number">4.8★</div>
+                <div>Rating</div>
+              </div>
+            </div>
+          </div>
+          
+          <ul class="list-group list-group-flush mb-4 text-start">
+            <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Mountain trail expeditions</li>
+            <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Coastal road adventures</li>
+            <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Professional guide support</li>
+          </ul>
+          
+          <a href="jointravel.html" class="btn btn-bike w-100 text-white">Book Bike Trip</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-5">
+      <div class="card">
+        <img src="image/cycle1.jpg" class="card-img-top" alt="Cycle Travel">
+        <div class="card-body text-center">
+          <h3 class="card-title">Cycle Travel</h3>
+          <p class="text-muted mb-4">Leisure cycling, nature trails, and group rides through scenic landscapes.</p>
+          
+          <div class="row mb-4">
+            <div class="col-4">
+              <div class="stat-box">
+                <div class="stat-number">12+</div>
+                <div>Routes</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="stat-box">
+                <div class="stat-number">300+</div>
+                <div>Cyclists</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="stat-box">
+                <div class="stat-number">4.7★</div>
+                <div>Rating</div>
+              </div>
+            </div>
+          </div>
+          
+          <ul class="list-group list-group-flush mb-4 text-start">
+            <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Countryside explorations</li>
+            <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Vineyard and farm tours</li>
+            <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Eco-friendly travel</li>
+          </ul>
+          
+          <a href="jointravel.html" class="btn btn-cycle w-100 text-white">Book Cycle Trip</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Features Section -->
+  <section class="travel-highlights">
+    <h2 class="section-title">Why Travel With Us</h2>
+    
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="feature-box">
+          <div class="feature-icon">
+            <i class="fas fa-route"></i>
+          </div>
+          <h4>Expertly Planned Routes</h4>
+          <p>Our team designs routes that showcase the best scenery and cultural experiences.</p>
+        </div>
+      </div>
+      
+      <div class="col-md-4">
+        <div class="feature-box">
+          <div class="feature-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <h4>Group Connection</h4>
+          <p>Connect with like-minded travelers and form lasting friendships.</p>
+        </div>
+      </div>
+      
+      <div class="col-md-4">
+        <div class="feature-box">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h4>Safety First</h4>
+          <p>Experienced guides and comprehensive safety equipment on all tours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Stats Section -->
+  <section class="py-5">
+    <div class="row text-center">
+      <div class="col-md-3 mb-4">
+        <h2 class="display-4 fw-bold text-dark">25+</h2>
+        <p class="lead">Destinations</p>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h2 class="display-4 fw-bold text-dark">850+</h2>
+        <p class="lead">Happy Travelers</p>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h2 class="display-4 fw-bold text-dark">98%</h2>
+        <p class="lead">Satisfaction Rate</p>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h2 class="display-4 fw-bold text-dark">12</h2>
+        <p class="lead">Years Experience</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4">
+          <h5>Group Travel Connect</h5>
+          <p>Connecting solo travelers for unforgettable adventures around the world.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f text-white"></i></a>
+            <a href="#"><i class="fab fa-twitter text-white"></i></a>
+            <a href="#"><i class="fab fa-instagram text-white"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in text-white"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h5 class=>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2 text-white"><a href="home.html"class="text-white text-decoration-none"   >Home</a></li>
+            <li class="mb-2"><a href="about.html"class="text-white text-decoration-none">About Us</a></li>
+            <li class="mb-2"><a href="contact.html"class="text-white text-decoration-none">Contact</a></li>
+            <li><a href="index.html"class="text-white text-decoration-none">Login</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h5>Popular Destinations</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#"class="text-white text-decoration-none">Goa</a></li>
+            <li class="mb-2"><a href="#"class="text-white text-decoration-none">Manali</a></li>
+            <li class="mb-2"><a href="#"class="text-white text-decoration-none">Kerala</a></li>
+            <li><a href="#"class="text-white text-decoration-none">Rajasthan</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 mb-4">
+          <h5>Contact Us</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><i class="fas fa-envelope me-2"></i> contact@grouptravel.com</li>
+            <li class="mb-2"><i class="fas fa-phone me-2"></i> +91 7358859792</li>
+            <li><i class="fas fa-map-marker-alt me-2"></i> Mumbai, India</li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <div class="text-center">
+        <p class="mb-0">&copy; 2025 Group Travel Connect. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

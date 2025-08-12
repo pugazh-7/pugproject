@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group Travel Connect - Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0d6efd;
+      --secondary: #6c757d;
+      --success: #198754;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --accent: #fd7e14;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+      padding-top: 70px;
+    }
+    
+    .navbar {
+      background: linear-gradient(to right, var(--primary), #0b5ed7);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .hero-section {
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1503220317375-aaad61436b1b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80') center center/cover;
+      padding: 100px 0;
+      color: white;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .card {
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: none;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 100%;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    .card img {
+      height: 200px;
+      object-fit: cover;
+    }
+    
+    .card .badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.8rem;
+      background-color: var(--accent);
+    }
+    
+    .card-title {
+      font-weight: 600;
+    }
+    
+    .card-text {
+      color: var(--secondary);
+    }
+    
+    .price {
+      color: var(--success);
+      font-weight: 600;
+    }
+    
+    .section-title {
+      position: relative;
+      margin-bottom: 30px;
+      padding-bottom: 15px;
+      text-align: center;
+    }
+    
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: var(--primary);
+    }
+    
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 10px;
+    }
+    
+    .footer {
+      background-color: var(--dark);
+      color: white;
+      padding: 40px 0 20px;
+      margin-top: 50px;
+    }
+    
+    .footer h5 {
+      position: relative;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .footer h5:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background: var(--primary);
+    }
+    
+    .footer a {
+      color: #adb5bd;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    
+    .footer a:hover {
+      color: white;
+      padding-left: 5px;
+    }
+    
+    .social-links a {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      text-align: center;
+      line-height: 40px;
+      margin-right: 10px;
+      transition: all 0.3s;
+    }
+    
+    .social-links a:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+    }
+    
+    .search-bar {
+      max-width: 800px;
+      margin: -30px auto 50px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      border-radius: 50px;
+      /* overflow: hidden;11010 */
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="home.html">
+        <i class="fas fa-users me-2"></i>
+        Group Travel Connect
+      </a>
+      <div>
+        <ul class="navbar-nav ms-auto flex-row">
+          <li class="nav-item">
+            <a class="nav-link" href="home.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="#bikecyckle.html">Join Travel</a>
+          </li>
+          <li class="nav-item ms-3">
+            <a class="btn btn-outline-light" href="index.html">Logout</a>
+          </li>
+         </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero-section">
+    <div class="container">
+      <h1 class="display-4 fw-bold">Find Your Next Adventure</h1>
+      <p class="lead">Connect with fellow travelers and explore the world together</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="search-bar input-group">
+      <input type="text" class="form-control border-0 py-3" placeholder="Search destinations, activities, or dates...">
+      <button class="btn btn-primary px-4" type="button">
+        <i class="fas fa-search"></i>
+      </button>
+    </div>
+
+    <h2 class="section-title">Available Trips</h2>
+    <div class="row g-4">
+      <!-- Destination 1 -->
+      <div class="col-md-4">
+        <div class="card">
+          <span class="badge">Popular</span>
+          <img src="https://images.unsplash.com/photo-1590523278191-995cbcda646b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Goa Trip">
+          <div class="card-body">
+            <h5 class="card-title">Goa Beach Adventure</h5>
+            <p class="card-text"><i class="fas fa-calendar me-2"></i></i>2-Days</p>
+            <p class="card-text"><i class="fas fa-users me-2"></i></i>Riders:2</p>
+            <p class="price"><i class="fas fa-rupee-sign me-2"></i>₹8,500</p>
+            <a href="trip.html" class="btn btn-primary w-100">View Details</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Destination 2 -->
+      <div class="col-md-4">
+        <div class="card">
+          <span class="badge">Adventure</span>
+          <img src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Manali Trip">
+          <div class="card-body">
+            <h5 class="card-title">Manali Mountain Trek</h5>
+            <p class="card-text"><i class="fas fa-calendar me-2"></i></i>4-Days</p>
+            <p class="card-text"><i class="fas fa-users me-2"></i>Riders:3</p>
+            <p class="price"><i class="fas fa-rupee-sign me-2"></i>₹25,500</p>
+            <a href="Manali.html" class="btn btn-primary w-100">View Details</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Destination 3 -->
+      <div class="col-md-4">
+        <div class="card">
+          <span class="badge">Relaxing</span>
+          <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Kerala Trip">
+          <div class="card-body">
+            <h5 class="card-title">Kerala Backwaters</h5>
+            <p class="card-text"><i class="fas fa-calendar me-2"></i></i>4-Days</p>
+            <p class="card-text"><i class="fas fa-users me-2"></i>Riders:4</p>
+            <p class="price"><i class="fas fa-rupee-sign me-2"></i>₹10,500</p>
+            <a href="kerala.html" class="btn btn-primary w-100">View Details</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Destination 4 -->
+      <div class="col-md-4">
+        <div class="card">
+          <span class="badge">Cultural</span>
+          <img src="image/1.jpg" class="card-img-top" alt="Rajasthan Trip">
+          <div class="card-body">
+            <h5 class="card-title">Rajasthan Heritage Tour</h5>
+            <p class="card-text"><i class="fas fa-calendar me-2"></i></i>2-Days</p>
+            <p class="card-text"><i class="fas fa-users me-2"></i>Riders:2</p>
+            <p class="price"><i class="fas fa-rupee-sign me-2"></i>₹15,000</p>
+            <a href="Rajasthan.html" class="btn btn-primary w-100">View Details</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Destination 5 -->
+      <div class="col-md-4">
+        <div class="card">
+          <span class="badge">Trekking</span>
+          <img src="image/2.jpg" class="card-img-top" alt="Himalayas Trip">
+          <div class="card-body">
+            <h5 class="card-title">Himalayan Trekking</h5>
+            <p class="card-text"><i class="fas fa-calendar me-2"></i></i>2-Days</p>
+            <p class="card-text"><i class="fas fa-users me-2"></i>Riders:5</p>
+            <p class="price"><i class="fas fa-rupee-sign me-2"></i>₹18,000</p>
+            <a href="Himalayan.html" class="btn btn-primary w-100">View Details</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Destination 6 -->
+      <div class="col-md-4">
+        <div class="card">
+          <span class="badge">Beach</span>
+          <img src="image/3.jpg" class="card-img-top" alt="Andaman Trip">
+          <div class="card-body">
+            <h5 class="card-title">Andaman Islands</h5>
+            <p class="card-text"><i class="fas fa-calendar me-2"></i></i>3-Days</p>
+            <p class="card-text"><i class="fas fa-users me-2"></i>Riders:4</p>
+            <p class="price"><i class="fas fa-rupee-sign me-2"></i>₹22,500</p>
+            <a href="Andaman.html" class="btn btn-primary w-100">View Details</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Destination 7 -->
+      <div class="col-md-4">
+        <div class="card">
+          <span class="badge">Wildlife</span>
+          <img src="image/4.jpg" class="card-img-top" alt="Ranthambore Trip">
+          <div class="card-body">
+            <h5 class="card-title">Ranthambore Safari</h5>
+            <p class="card-text"><i class="fas fa-calendar me-2"></i></i>3-Days</p>
+            <p class="card-text"><i class="fas fa-users me-2"></i>Riders:6</p>
+            <p class="price"><i class="fas fa-rupee-sign me-2"></i>₹29,500</p>
+            <a href="Ranthambore.html" class="btn btn-primary w-100">View Details</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Destination 8 -->
+      <div class="col-md-4">
+        <div class="card">
+          <span class="badge">Spiritual</span>
+          <img src="image/5.jpg" class="card-img-top" alt="Varanasi Trip">
+          <div class="card-body">
+            <h5 class="card-title">Varanasi Ganga Experience</h5>
+            <p class="card-text"><i class="fas fa-calendar me-2"></i></i>3-Days</p>
+            <p class="card-text"><i class="fas fa-users me-2"></i>Riders:5</p>
+            <p class="price"><i class="fas fa-rupee-sign me-2"></i>₹20,800</p>
+            <a href="Varanasi.html" class="btn btn-primary w-100">View Details</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Destination 9 -->
+      <div class="col-md-4">
+        <div class="card">
+          <span class="badge">Hill Station</span>
+          <img src="image/6.jpg" class="card-img-top" alt="Darjeeling Trip">
+          <div class="card-body">
+            <h5 class="card-title">Darjeeling Tea Trails</h5>
+            <p class="card-text"><i class="fas fa-calendar me-2"></i></i>2-Days</p>
+            <p class="card-text"><i class="fas fa-users me-2"></i>Riders:4</p>
+            <p class="price"><i class="fas fa-rupee-sign me-2"></i>₹30,200</p>
+            <a href="Darjeeling.html" class="btn btn-primary w-100">View Details</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Destination 10 -->
+      <div class="col-md-4">
+        <div class="card">
+          <span class="badge">Adventure</span>
+          <img src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Rishikesh Trip">
+          <div class="card-body">
+            <h5 class="card-title">Rishikesh River Rafting</h5>
+            <p class="card-text"><i class="fas fa-calendar me-2"></i></i>5-Days</p>
+            <p class="card-text"><i class="fas fa-users me-2"></i>Riders:8</p>
+            <p class="price"><i class="fas fa-rupee-sign me-2"></i>₹40,500</p>
+            <a href="Rishikesh.html" class="btn btn-primary w-100">View Details</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Destination 11 -->
+      <div class="col-md-4">
+        <div class="card">
+          <span class="badge">Historical</span>
+          <img src="image/7.jpeg" class="card-img-top" alt="Hampi Trip">
+          <div class="card-body">
+            <h5 class="card-title">Hampi Ruins Exploration</h5>
+            <p class="card-text"><i class="fas fa-calendar me-2"></i></i>3-Days</p>
+            <p class="card-text"><i class="fas fa-users me-2"></i>Riders:6</p>
+            <p class="price"><i class="fas fa-rupee-sign me-2"></i>₹25,000</p>
+            <a href="Hampi.html" class="btn btn-primary w-100">View Details</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Destination 12 -->
+      <div class="col-md-4">
+        <div class="card">
+          <span class="badge">Wilderness</span>
+          <img src="image/8.png" class="card-img-top" alt="Kaziranga Trip">
+          <div class="card-body">
+            <h5 class="card-title">Kaziranga Safari</h5>
+            <p class="card-text"><i class="fas fa-calendar me-2"></i></i>5-Days</p>
+            <p class="card-text"><i class="fas fa-users me-2"></i>Riders:5</p>
+            <p class="price"><i class="fas fa-rupee-sign me-2"></i>₹36,500</p>
+            <a href="Kaziranga.html" class="btn btn-primary w-100">View Details</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Destination 13 -->
+      <div class="col-md-4">
+        <div class="card">
+          <span class="badge">Beach</span>
+          <img src="image/9.avif" class="card-img-top" alt="Pondicherry Trip">
+          <div class="card-body">
+            <h5 class="card-title">Pondicherry French Quarter</h5>
+            <p class="card-text"><i class="fas fa-calendar me-2"></i></i>5-Days</p>
+            <p class="card-text"><i class="fas fa-users me-2"></i>Riders:8</p>
+            <p class="price"><i class="fas fa-rupee-sign me-2"></i>₹10,200</p>
+            <a href="Pondicherry.html" class="btn btn-primary w-100">View Details</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Destination 14 -->
+      <div class="col-md-4">
+        <div class="card">
+          <span class="badge">Cultural</span>
+          <img src="image/10.jpg" class="card-img-top" alt="Khajuraho Trip">
+          <div class="card-body">
+            <h5 class="card-title">Khajuraho Temples Tour</h5>
+            <p class="card-text"><i class="fas fa-calendar me-2"></i></i>4-Days</p>
+            <p class="card-text"><i class="fas fa-users me-2"></i>Riders:5</p>
+            <p class="price"><i class="fas fa-rupee-sign me-2"></i>₹35,800</p>
+            <a href="Khajuraho.html" class="btn btn-primary w-100">View Details</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Destination 15 -->
+      <div class="col-md-4">
+        <div class="card">
+          <span class="badge">Mountain</span>
+          <img src="image/11.jpg" class="card-img-top" alt="Ladakh Trip">
+          <div class="card-body">
+            <h5 class="card-title">Ladakh Bike Expedition</h5>
+            <p class="card-text"><i class="fas fa-calendar me-2"></i></i>5-Days</p>
+            <p class="card-text"><i class="fas fa-users me-2"></i>Riders:6</p>
+            <p class="price"><i class="fas fa-rupee-sign me-2"></i>₹30,000</p>
+            
+            <a href="Ladakh.html" class="btn btn-primary w-100">View Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4">
+          <h5>Group Travel Connect</h5>
+          <p>Connecting solo travelers for unforgettable adventures around the world.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="home.html">Home</a></li>
+            <li class="mb-2"><a href="about.html">About Us</a></li>
+            <li class="mb-2"><a href="contact.html">Contact</a></li>
+            <li><a href="index.html">Login</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h5>Popular Destinations</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#">Goa</a></li>
+            <li class="mb-2"><a href="#">Manali</a></li>
+            <li class="mb-2"><a href="#">Kerala</a></li>
+            <li><a href="#">Rajasthan</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 mb-4">
+          <h5>Contact Us</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><i class="fas fa-envelope me-2"></i> contact@grouptravel.com</li>
+            <li class="mb-2"><i class="fas fa-phone me-2"></i> +91 7358859792</li>
+            <li><i class="fas fa-map-marker-alt me-2"></i> Mumbai, India</li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <div class="text-center">
+        <p class="mb-0">&copy; 2025 Group Travel Connect. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+

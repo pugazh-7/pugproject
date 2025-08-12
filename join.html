@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Trip - Group Travel Connect</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0d6efd;
+      --secondary: #6c757d;
+      --success: #198754;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --accent: #fd7e14;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+      padding-top: 70px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .navbar {
+      background: linear-gradient(to right, var(--primary), #0b5ed7);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .confirmation-box {
+      max-width: 700px;
+      margin: 80px auto;
+      background-color: #ffffff;
+      padding: 50px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      flex: 1;
+    }
+    
+    .confirmation-icon {
+      font-size: 5rem;
+      color: var(--success);
+      margin-bottom: 20px;
+    }
+    
+    .confirmation-box h1 {
+      font-size: 2.5rem;
+      color: var(--success);
+      margin-bottom: 20px;
+    }
+    
+    .confirmation-box p {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+    
+    .btn-home {
+      padding: 12px 40px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 30px;
+    }
+    
+    .travelers-section {
+      background-color: rgba(25, 135, 84, 0.05);
+      padding: 30px;
+      border-radius: 10px;
+      margin-top: 40px;
+    }
+    
+    .traveler-card {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    .traveler-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 15px;
+      border: 3px solid var(--success);
+    }
+    
+    .footer {
+      background-color: var(--dark);
+      color: white;
+      padding: 30px 0 20px;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="home.html">
+        <i class="fas fa-users me-2"></i>
+        Group Travel Connect
+      </a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="confirmation-box">
+      <div class="confirmation-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h1>You've Joined the Trip!</h1>
+      <p class="lead">Thank you for joining the Goa Beach Adventure</p>
+      <p>We've added you to the travel group and will connect you with other travelers shortly.</p>
+      
+      <div class="travelers-section">
+        <h4 class="mb-4">Your Travel Companions</h4>
+        <div class="row">
+          <div class="col-md-3">
+            <div class="traveler-card">
+              <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Traveler" class="traveler-avatar">
+              <h6>Priya Sharma</h6>
+              <small>Mumbai</small>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="traveler-card">
+              <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Traveler" class="traveler-avatar">
+              <h6>Raj Patel</h6>
+              <small>Delhi</small>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="traveler-card">
+              <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Traveler" class="traveler-avatar">
+              <h6>Ananya Das</h6>
+              <small>Bangalore</small>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="traveler-card">
+              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Traveler" class="traveler-avatar">
+              <h6>Vikram Singh</h6>
+              <small>Chennai</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <a href="home.html" class="btn btn-primary btn-home">Back to Home</a>
+      <a href="home.html" class="btn btn-primary btn-home mx-5">View - details</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container text-center">
+      <p class="mb-0">&copy; 2025 Group Travel Connect. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

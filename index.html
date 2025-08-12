@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group Travel Connect - Login & Register</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0d6efd;
+      --secondary: #6c757d;
+      --success: #198754;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --accent: #fd7e14;
+    }
+    
+    body {
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1503220317375-aaad61436b1b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+      background-attachment: fixed;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .navbar {
+      background: linear-gradient(to right, var(--primary), #0b5ed7);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .form-container {
+      margin-top: 50px;
+      flex: 1;
+    }
+    
+    .form-box {
+      padding: 30px;
+      background-color: rgba(255,255,255,0.95);
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+      color: var(--dark);
+    }
+    
+    .nav-link.active {
+      font-weight: bold;
+      border-bottom: 3px solid var(--primary);
+    }
+    
+    .footer {
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 20px 0;
+      color: white;
+      margin-top: auto;
+    }
+    
+    .social-links a {
+      color: white;
+      margin: 0 10px;
+      font-size: 1.2rem;
+      transition: all 0.3s;
+    }
+    
+    .social-links a:hover {
+      color: var(--accent);
+      transform: translateY(-3px);
+    }
+    
+    .form-control:focus {
+      box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+      border-color: var(--primary);
+    }
+    
+    .password-toggle {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      z-index: 10;
+      color: var(--secondary);
+    }
+    
+    .hero-text {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .hero-text h1 {
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .hero-text p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <i class="fas fa-users me-2"></i>
+        Group Travel Connect
+      </a>
+      <div class="d-flex">
+        <a href="about.html" class="btn btn-outline-light me-2">About</a>
+        <a href="contact.html" class="btn btn-outline-light">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container form-container">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-6">
+        <div class="hero-text">
+          <h1 class="display-4 fw-bold">Connect. Travel. Share.</h1>
+          <p class="lead">Find your perfect travel companions and explore the world together</p>
+        </div>
+        
+        <ul class="nav nav-tabs nav-fill mb-4" id="formTabs">
+          <li class="nav-item">
+            <a class="nav-link active" id="login-tab" data-bs-toggle="tab" href="#login">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" id="register-tab" data-bs-toggle="tab" href="#register">Register</a>
+          </li>
+        </ul>
+
+        <div class="tab-content form-box">
+          <!-- Login Form -->
+          <div class="tab-pane fade show active" id="login">
+            <h3 class="mb-4 text-center">Welcome Back</h3>
+            <form>
+              <div class="mb-3">
+                <label for="loginEmail" class="form-label">Email address</label>
+                <input type="email" class="form-control" id="loginEmail" placeholder="Enter Email"  required>
+              </div>
+              <div class="mb-3 position-relative">
+                <label for="loginPassword" class="form-label">Password</label>
+                <input type="password" class="form-control" id="loginPassword" placeholder="Enter Password"  required>
+                <span class="password-toggle">
+                  
+                </span>
+              </div>
+              <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="rememberMe" required>
+                <label class="form-check-label" for="rememberMe">Remember me</label>
+                <a href="#" class="float-end">Forgot password?</a>
+              </div>
+              <a href="home.html" class="btn btn-primary w-100 py-2">Login</a>
+              <div class="text-center mt-3">
+                <p>Don't have an account? <a href="#" class="text-primary" data-bs-toggle="tab" data-bs-target="#register">Register here</a></p>
+              </div>
+            </form>
+          </div>
+
+          <!-- Register Form -->
+          <div class="tab-pane fade" id="register">
+            <h3 class="mb-4 text-center">Create Account</h3>
+            <form>
+              <div class="mb-3">
+                <label for="regName" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="regName" required>
+              </div>
+              <div class="mb-3">
+                <label for="regEmail" class="form-label">Email address</label>
+                <input type="email" class="form-control" id="regEmail" required>
+              </div>
+              <div class="mb-3 position-relative">
+                <label for="regPassword" class="form-label">Password</label>
+                <input type="password" class="form-control" id="regPassword" required>
+                <span class="password-toggle">
+                 
+                </span>
+              </div>
+              <div class="mb-3 position-relative">
+                <label for="regConfirmPassword" class="form-label">Confirm Password</label>
+                <input type="password" class="form-control" id="regConfirmPassword" required>
+                <span class="password-toggle">
+                  
+                </span>
+              </div>
+              <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="terms" required>
+                <label class="form-check-label" for="terms">I agree to the <a href="#">Terms & Conditions</a></label>
+              </div>
+              <button type="submit" class="btn btn-success w-100 py-2">Register</button>
+              <div class="text-center mt-3">
+                <p>Already have an account? <a href="#" class="text-primary" data-bs-toggle="tab" data-bs-target="#login">Login here</a></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 text-center text-md-start">
+          <p>&copy; 2025 Group Travel Connect. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
